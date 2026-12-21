@@ -20,13 +20,15 @@ public class ReportGenerationScheduler {
     private NotificationService notificationService;
 
 
+    //@Scheduled(cron = "0 */1 * * * *")
     public void generateReportAndSendEmail() {
         log.info("ReportGenerationScheduler::generateReportAndSendEmail Execution started on {} ", new Date());
         try {
             //generate report
             byte[] reportContent = reportService.generateReport();
             //send email
-            notificationService.sendDailyReports(reportContent);
+            String response=notificationService.sendDailyReports(reportContent);
+            System.out.println(" 📨" +response);
             log.info("ReportGenerationScheduler::generateReportAndSendEmail Execution ended on {} ", new Date());
 
         } catch (IOException | MessagingException e) {

@@ -12,6 +12,12 @@ spec:
         spec:
           containers:
             - name: reporting-job
-              image: k8s-job-example:latest
+              image: k8s-cronjobs:1.0
               imagePullPolicy: IfNotPresent
+              env:
+                - name: MAIL_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: mail-secrets
+                      key: password
           restartPolicy: OnFailure

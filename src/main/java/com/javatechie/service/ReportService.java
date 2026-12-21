@@ -21,10 +21,9 @@ import java.util.List;
 @Service
 public class ReportService {
 
-
     public byte[] generateReport() throws IOException {
         List<User> userList = readUsersFromCsv();
-        System.out.println("Data loaded from server "+userList.size());
+        System.out.println("Data loaded from server " + userList.size());
         SXSSFWorkbook workbook = new SXSSFWorkbook();
         Sheet sheet = workbook.createSheet();
         writeHeaderLine(sheet);
@@ -71,9 +70,6 @@ public class ReportService {
         }
     }
 
-
-
-
     private void createCell(Row row, int columnCount, Object value, CellStyle style) {
         Cell cell = row.createCell(columnCount);
         if (value instanceof Integer) {
@@ -107,6 +103,4 @@ public class ReportService {
         headerCell.setCellValue("IP_ADDRESS");
 
     }
-
-
 }
